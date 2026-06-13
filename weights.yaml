@@ -1,0 +1,10 @@
+files:
+  - repo: arena-rosnav/scope
+    filename: so_scope_model.pth
+    dest: model/so_scope_model.pth
+    sha256: 3bb3edb02a4cb1596356df5d66d0fbadf98220c8b85c6015cfb3e5d53a7a6c8b
+
+  - repo: arena-rosnav/drlvo
+    filename: drl_vo.zip
+    dest: model/drl_vo.zip
+    sha256: 78a6bc9918b092e2bd26782664248d9ce06a5498e7cd086260dbfe6548f99645

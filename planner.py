@@ -16,7 +16,6 @@ import sys
 
 import numpy as np
 import torch
-from arena_planners.geometry import lookahead_on_path, world_to_robot_frame
 from arena_planners.sdk import load_manifest, main_loop
 
 # bring vendored upstream scripts onto path
@@ -177,25 +176,11 @@ def step(features: dict) -> list[float]:
 
     # sub-goal extraction (identical to drlvo/planner.py)
     robot_pose = features.get("robot_pose")
-    global_plan = features.get("global_plan")
     goal_pose = features.get("goal_pose")
 
-    target_world: tuple[float, float] | None = None
+    sub_goal_rf: tuple[float, float] | None = None
     if (
         robot_pose is not None
-        and global_plan is not None
-        and len(robot_pose) >= 3
-        and len(global_plan) > 0
-    ):
-        target_world = lookahead_on_path(global_plan, robot_pose, lookahead=_GOAL_MAX_DIST)
-
-    sub_goal_rf: tuple[float, float] | None = None
-    if target_world is not None and robot_pose is not None:
-        sub_goal_rf = world_to_robot_frame(target_world, robot_pose)
-
-    if (
-        sub_goal_rf is None
-        and robot_pose is not None
         and goal_pose is not None
         and len(robot_pose) >= 3
         and len(goal_pose) >= 2

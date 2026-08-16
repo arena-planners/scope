@@ -7,7 +7,7 @@ SCOPE builds a 10-frame history of ego-centric 64x64 occupancy grids from the la
 ## Run
 
 ```sh
-arena launch mobile:=drl mobile.planner:=scope
+arena launch robot.mobile:=drl robot.mobile.planner:=scope
 ```
 
 Requires a global plan. Defaults to `nav2/navfn`.

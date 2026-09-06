@@ -1,7 +1,6 @@
 action_type: differential_drive
 controls_orientation: false
 sensor_needs: [laserscan]
-obs_policy: lossless
 
 depends:
   global_plan: true
